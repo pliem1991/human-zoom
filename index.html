@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dòng người — zoom vô tận qua lịch sử loài người</title>
+<meta name="description" content="Cuộn để du hành qua lịch sử loài người. Mọi hình đều được vẽ bằng JavaScript thuần, theo phong cách cắt giấy xếp lớp.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<h1 class="sr">Dòng người: zoom vô tận qua lịch sử loài người</h1>
+<canvas id="stage" aria-label="Chuỗi cảnh cắt giấy về lịch sử loài người"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="hud">
+  <div id="caption"><span id="when">Cuộn để du hành thời gian</span><span id="title"></span></div>
+  <button id="play" type="button">Tạm dừng</button>
+</div>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
