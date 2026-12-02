@@ -21,21 +21,26 @@ function caption(ctx, sc, alpha) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = alpha;
   const font = '"Segoe UI", system-ui, sans-serif';
-  ctx.font = `400 40px ${font}`;
-  const lines = wrap(ctx, sc.title, 820);
-  const boxW = 920, boxH = 118 + lines.length * 52, x = (W - boxW) / 2, y = 1420 - boxH;
-  ctx.fillStyle = 'rgba(30,16,40,0.3)';
-  ctx.beginPath(); ctx.roundRect(x + 8, y + 11, boxW, boxH, 14); ctx.fill();
+  // Phụ đề gọn, đặt ở phía trên (vùng trời) để không che nhân vật và cổng zoom ở giữa hình.
+  const whenFont = `700 46px ${font}`, titleFont = `400 31px ${font}`;
+  ctx.font = titleFont;
+  const lines = wrap(ctx, sc.title, 800);
+  let textW = Math.max(...lines.map((l) => ctx.measureText(l).width));
+  ctx.font = whenFont;
+  textW = Math.max(textW, ctx.measureText(sc.when).width);
+  const boxW = Math.ceil(textW) + 72, boxH = 86 + lines.length * 40, x = (W - boxW) / 2, y = 196;
+  ctx.fillStyle = 'rgba(30,16,40,0.28)';
+  ctx.beginPath(); ctx.roundRect(x + 6, y + 8, boxW, boxH, 12); ctx.fill();
   ctx.fillStyle = '#fbf3e4';
-  ctx.beginPath(); ctx.roundRect(x, y, boxW, boxH, 14); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x, y, boxW, boxH, 12); ctx.fill();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#2a1d18';
-  ctx.font = `700 56px ${font}`;
-  ctx.fillText(sc.when, W / 2, y + 76);
+  ctx.font = whenFont;
+  ctx.fillText(sc.when, W / 2, y + 58);
   ctx.fillStyle = '#6b5245';
-  ctx.font = `400 40px ${font}`;
-  lines.forEach((l, i) => ctx.fillText(l, W / 2, y + 136 + i * 52));
+  ctx.font = titleFont;
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, y + 102 + i * 40));
   ctx.globalAlpha = 1;
 }
 

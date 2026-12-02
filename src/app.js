@@ -48,6 +48,25 @@ function setPlaying(v) {
 setPlaying(playing);
 playBtn.addEventListener('click', () => setPlaying(!playing));
 
+const soundBtn = document.getElementById('sound');
+let musicOn = false;
+soundBtn.addEventListener('click', async () => {
+  const want = !musicOn;
+  soundBtn.disabled = true;
+  try {
+    const { setMusic } = await import('./music.js');
+    musicOn = await setMusic(want);
+  } catch {
+    musicOn = false;
+    soundBtn.textContent = 'Không tải được nhạc';
+    soundBtn.disabled = false;
+    return;
+  }
+  soundBtn.disabled = false;
+  soundBtn.setAttribute('aria-pressed', String(musicOn));
+  soundBtn.textContent = musicOn ? 'Tắt nhạc' : 'Bật nhạc';
+});
+
 function nudge(d) {
   target += d;
   touched = true;
@@ -71,7 +90,7 @@ canvas.addEventListener('pointerup', release);
 canvas.addEventListener('pointercancel', release);
 
 window.addEventListener('keydown', (e) => {
-  if (e.target === playBtn) return;
+  if (e.target === playBtn || e.target === soundBtn) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') nudge(0.25);
   else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') nudge(-0.25);
   else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
@@ -108,6 +127,7 @@ requestAnimationFrame(frame);
 if (recording) {
   document.getElementById('grain').style.display = 'none';
   playBtn.style.display = 'none';
+  soundBtn.style.display = 'none';
   const num = (k) => (params.has(k) ? parseFloat(params.get(k)) : undefined);
   import('./record.js').then((m) => m.record(canvas, scenes, { fps: num('fps'), per: num('per'), from: num('from'), to: num('to') }))
     .catch((e) => { whenEl.textContent = 'Lỗi quay: ' + e.message; document.title = 'REEL-ERROR'; });
